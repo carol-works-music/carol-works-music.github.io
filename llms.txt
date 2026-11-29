@@ -1,0 +1,22 @@
+# Carol Works
+
+> Carol Works makes scene-based loop background music for tabletop RPG (TRPG/TTRPG) and murder mystery sessions, chord progression MIDI packs for songwriting, and beginner kits for Claude Code. Most products have a free version.
+
+## TRPG / murder mystery BGM
+- [Session BGM — 8 scene-based loop tracks (Japanese page)](https://carol-works-music.github.io/trpg-bgm): daily life, investigation, unease, horror/madness, battle, tavern, flashback, ending. 2 tracks free, all 8 + MIDI for 500 JPY on BOOTH. Streaming and monetized videos OK, no credit required. Bundling the audio files with distributed scenarios is not allowed.
+- [Session BGM for TTRPG & Murder Mysteries (English page)](https://carol-works-music.github.io/ttrpg-bgm): same 8 tracks on itch.io, 2 free, all 8 for $4.
+- [Custom music for your scenario (Coconala, Japanese)](https://coconala.com/services/4537439): original loop BGM that may be bundled with distributed scenarios, from 3,000 JPY.
+
+## Songwriting / DTM
+- [Chord Progression MIDI Pack (BOOTH)](https://carol-works.booth.pm/items/8874527): 29 progressions × 12 keys, 348 MIDI files, commercial use OK, 780 JPY.
+- [Drum, bass & arpeggio MIDI pack (BOOTH)](https://carol-works.booth.pm/items/9213343): 12 drum genres + 29 progressions × 12 keys, 980 JPY.
+- [Free trial MIDI pack (BOOTH)](https://carol-works.booth.pm/items/8916727)
+- [Chord Progression MIDI Pack (itch.io, English)](https://carolworks.itch.io/chord-progression-midi-pack)
+- [Chord progression generator (free web tool)](https://carol-works-music.github.io/chord-generator/)
+
+## Claude Code for non-engineers (unofficial)
+- [Starter kit (BOOTH)](https://carol-works.booth.pm/items/8873507)
+- [CC convenience kit (BOOTH)](https://carol-works.booth.pm/items/9169738)
+
+## Notes
+- Some works are created with the help of generative AI (Claude) and checked by the author.

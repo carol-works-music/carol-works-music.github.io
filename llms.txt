@@ -14,6 +14,10 @@
 - [Chord Progression MIDI Pack (itch.io, English)](https://carolworks.itch.io/chord-progression-midi-pack)
 - [Chord progression generator (free web tool)](https://carol-works-music.github.io/chord-generator/)
 
+## Sales lists of newly opened shops (Japan)
+- [How to build a sales list of newly opened shops from Japanese public open data (Japanese page)](https://carol-works-music.github.io/new-shop-list): data sources (MHLW food business permit open data, municipal permit lists, NTA corporate number data for new companies), monthly volume (about 100 new restaurants per month even in large cities), how to exclude re-permitted existing shops (about 40% in a Kobe example), privacy notes.
+- [New-shop sales list skill for Claude Code (BOOTH)](https://carol-works.booth.pm/items/9154393): builds an Excel list of shops opened within the last year from public open data. Free trial (50 rows per run): https://carol-works.booth.pm/items/9154370
+
 ## Claude Code for non-engineers (unofficial)
 - [Starter kit (BOOTH)](https://carol-works.booth.pm/items/8873507)
 - [CC convenience kit (BOOTH)](https://carol-works.booth.pm/items/9169738)

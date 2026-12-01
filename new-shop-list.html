@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開業したばかりのお店の営業リストを公的データで作る方法（新規開業・新設法人）｜Carol Works</title>
+<meta name="description" content="開業1年以内のお店や最近できた会社の営業リストは、厚生労働省の食品営業許可のオープンデータや国税庁の法人番号公表サイトから作れます。調べ方、件数の目安、名ばかり新規の見分け方、Claude Code で自動化する方法をまとめました。">
+<link rel="canonical" href="https://carol-works-music.github.io/new-shop-list">
+<meta property="og:title" content="開業したばかりのお店の営業リストを公的データで作る方法｜Carol Works">
+<meta property="og:description" content="新規開業店・新設法人のリストを、公的オープンデータから作る方法と件数の目安。Web制作・MEO・テレアポの営業向け。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://carol-works-music.github.io/new-shop-list">
+<style>
+:root{--bg:#faf8f4;--fg:#22201c;--sub:#5d574d;--line:#e2ddd3;--accent:#8a5a1c;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#17151a;--fg:#eeeae2;--sub:#b3ab9e;--line:#34303a;--accent:#e2b56c;--card:#1f1c23}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.8}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:1.7rem;line-height:1.4;margin:0 0 12px}
+h2{font-size:1.25rem;margin:48px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p.lead{color:var(--sub);margin:0 0 24px}
+p.answer{font-weight:600}
+a{color:var(--accent)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.cta a{display:inline-block;padding:12px 18px;border-radius:8px;border:1px solid var(--accent);text-decoration:none;font-weight:700}
+.cta a.primary{background:var(--accent);color:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul{padding-left:1.2em}
+li{margin:6px 0}
+dl.faq dt{font-weight:700;margin-top:20px}
+dl.faq dd{margin:4px 0 0}
+.sub{color:var(--sub);font-size:.9rem}
+footer{margin-top:64px;color:var(--sub);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":"Organization","@id":"https://carol-works-music.github.io/#org","name":"Carol Works","url":"https://carol-works-music.github.io/",
+   "sameAs":["https://carol-works.booth.pm/","https://note.com/carol_works","https://zenn.dev/carol_works","https://www.youtube.com/@carolworksmusic","https://carolworks.itch.io/"]},
+  {"@type":"Article","headline":"開業したばかりのお店の営業リストを公的データで作る方法（新規開業・新設法人）","author":{"@id":"https://carol-works-music.github.io/#org"},"publisher":{"@id":"https://carol-works-music.github.io/#org"},"datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"ja","mainEntityOfPage":"https://carol-works-music.github.io/new-shop-list"},
+  {"@type":"SoftwareApplication","name":"新規開業リスト作成スキル（Claude Code 用）","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS","description":"公的オープンデータから、開業1年以内のお店だけを抜き出して営業リスト（Excel）にする Claude Code 用のスキル。飲食店、パン・ケーキ・惣菜、美容室・理容室・クリーニング店、介護・障害福祉の事業所、はり・きゅうの施術所、新設法人に対応。","publisher":{"@id":"https://carol-works-music.github.io/#org"},"url":"https://carol-works.booth.pm/items/9154393",
+   "offers":[
+    {"@type":"Offer","name":"無料お試し版（1回50件まで）","price":"0","priceCurrency":"JPY","url":"https://carol-works.booth.pm/items/9154370","availability":"https://schema.org/InStock"},
+    {"@type":"Offer","name":"製品版（発売記念価格）","price":"6980","priceCurrency":"JPY","priceValidUntil":"2026-12-15","url":"https://carol-works.booth.pm/items/9154393","availability":"https://schema.org/InStock"}]},
+  {"@type":"FAQPage","mainEntity":[
+   {"@type":"Question","name":"開業したばかりのお店は、どこで調べられますか？","acceptedAnswer":{"@type":"Answer","text":"飲食店などは、厚生労働省が公開している食品営業許可のオープンデータと、自治体が独自に公開している許可一覧で調べられます。許可日が新しいお店が、開業したばかりのお店の目安になります。"}},
+   {"@type":"Question","name":"最近できた会社（新設法人）のリストは無料で作れますか？","acceptedAnswer":{"@type":"Answer","text":"作れます。国税庁の法人番号公表サイトのデータに、法人番号が付いた日が入っています。ただし電話番号と業種は入っていないので、郵送DM向けのリストになります。"}},
+   {"@type":"Question","name":"新しいお店は月に何件くらい出ますか？","acceptedAnswer":{"@type":"Answer","text":"大きな市でも、公的データで分かる飲食の新店は月100件前後です。新設法人は、東京都で3か月に約1万社です（2026年11月に Carol Works が集計）。"}},
+   {"@type":"Question","name":"自治体の「新規」一覧は、全部が新しいお店ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。法改正にともなって許可を取り直しただけの既存店が混ざります。神戸市の例では約4割でした。前からの許可と照らし合わせると見分けられます。"}},
+   {"@type":"Question","name":"作ったリストを人に売ってもいいですか？","acceptedAnswer":{"@type":"Answer","text":"自社の営業に使うのが基本です。リストを第三者に販売・提供する場合は、個人情報保護法の手続き（オプトアウト届出など）が必要になることがあります。"}},
+   {"@type":"Question","name":"プログラミングができなくても作れますか？","acceptedAnswer":{"@type":"Answer","text":"Carol Works の新規開業リスト作成スキルを使うと、Claude Code に「福岡県の新規開業の飲食店リストを作って」と頼むだけで Excel のリストができます。無料お試し版（1回50件まで）があります。"}}]}
+ ]
+}
+</script>
+</head>
+<body>
+<main>
+<h1>開業したばかりのお店の営業リストを、公的データで作る方法</h1>
+<p class="lead">Web制作、Googleマップ対策（MEO）、SNS運用代行、レジや求人媒体、テレアポなど、お店や会社に営業する人向けのまとめです。開業1年以内のお店や最近できた会社のリストを、官公庁・自治体のオープンデータから作る方法と、件数の目安、注意点をまとめました。</p>
+
+<h2>開業したばかりのお店に営業すると、何が良いのですか？</h2>
+<p class="answer">開業から数か月のお店は、まだ決まっていないことが多く、話を聞いてもらいやすい時期です。</p>
+<p>ホームページ、Googleマップの設定、チラシ、仕入れ先、求人、レジなどを、開業後に整えていくお店は少なくありません。一方で、民間の営業リストは作られた時期が古いことが多く、閉業したお店や番号の変わったお店が混ざりやすくなります。営業リストは、新しさで成果が大きく変わります。</p>
+
+<h2>開業したばかりのお店は、どこで調べられますか？</h2>
+<p class="answer">飲食店などは、厚生労働省が公開している食品営業許可のオープンデータと、自治体が独自に公開している許可一覧で調べられます。</p>
+<table>
+<thead><tr><th>調べたいもの</th><th>使えるデータ</th><th>分かること</th></tr></thead>
+<tbody>
+<tr><td>飲食店、パン・ケーキ・惣菜など</td><td>厚生労働省の食品営業許可のオープンデータ（ほぼ全国）。</td><td>店名、住所、電話番号、許可日。</td></tr>
+<tr><td>飲食店（地域を深く）</td><td>自治体の独自公開（月ごとの新規許可の一覧、許可台帳など）。</td><td>地域によって中身が違います。公開していない自治体もあります。</td></tr>
+<tr><td>美容室・理容室・クリーニング店</td><td>自治体が公開している美容所・理容所・クリーニング所の施設一覧（開設届をもとにしたもの）。</td><td>店名、住所、開設日。電話番号は載っていない地域が多く、訪問・郵送DM向けになることがあります。</td></tr>
+<tr><td>介護・障害福祉の事業所</td><td>全国の事業所の公開データ（半年前との差分で新しい事業所が分かります）。</td><td>事業所名、住所、電話番号。</td></tr>
+<tr><td>はり・きゅうの施術所</td><td>各地方厚生局の公開データ。</td><td>施術所名、住所。</td></tr>
+<tr><td>最近できた会社（新設法人）</td><td>国税庁の法人番号公表サイトのデータ。</td><td>会社名、住所、法人番号が付いた日。電話番号と業種はありません。</td></tr>
+</tbody>
+</table>
+<p class="sub">グルメサイトや口コミサイトの情報を集めることは、各サイトの規約で禁止されていることが多いので、公的データだけを使うのが安全です。</p>
+
+<h2>新しいお店は、月に何件くらい出ますか？</h2>
+<p class="answer">大きな市でも、公的データで分かる飲食の新店は月100件前後です。</p>
+<p>2026年11月に、Carol Works の新規開業リスト作成スキルで作った例です。A は「確実に新規」、B は「許可の更新を含む可能性あり」です。</p>
+<table>
+<thead><tr><th>エリア</th><th>使ったデータ</th><th>採用した件数</th><th>うち A</th></tr></thead>
+<tbody>
+<tr><td>札幌市</td><td>市の月ごとの新規一覧＋厚生労働省のデータ。</td><td class="n">1,139</td><td class="n">1,128</td></tr>
+<tr><td>東京都 多摩・島しょ</td><td>都の許可台帳。</td><td class="n">1,298</td><td>全件の一覧のため B。</td></tr>
+<tr><td>三重県</td><td>県の全施設一覧。</td><td class="n">940</td><td>B。</td></tr>
+<tr><td>名古屋市（1か月分）</td><td>市の公開データ。</td><td class="n">103</td><td class="n">103</td></tr>
+<tr><td>神戸市（7か月分）</td><td>市の公開データ。</td><td class="n">102</td><td class="n">102</td></tr>
+</tbody>
+</table>
+<p>新設法人は、3か月で東京都10,494社、大阪府2,956社、福岡県1,280社、北海道979社でした。東京都では、同じ住所に多くの会社が登録されている例（バーチャルオフィスと思われるもの）が約28%ありました。</p>
+
+<h2>自治体の「新規」一覧は、全部が新しいお店ですか？</h2>
+<p class="answer">いいえ。許可を取り直しただけの既存店が、かなり混ざります。</p>
+<p>法改正にともなって許可を取り直したお店も「新規」として載ることがあり、神戸市の例では約4割がこれに当たりました。前からある許可と、電話番号や店名で照らし合わせると見分けられます。また、多くの自治体では、許可を更新すると「最初の許可日」も書き換わるため、全部の許可の一覧から日付だけで選ぶと、開業から年数のたったお店が混ざります。</p>
+
+<h2>リストを作るときに、外したほうがいいお店は？</h2>
+<p class="answer">電話番号がないお店、飲食以外の施設、全国チェーン、移転しただけのお店は、先に外すと営業の手間が減ります。</p>
+<ul>
+<li>介護施設・ホテル・給食・スーパー・コンビニ・臨時営業など、飲食店の営業先としては合わない施設。</li>
+<li>全国チェーン、支店の表記があるお店。2〜6店ほどの地元のチェーンは、残したほうがよい場合もあります。</li>
+<li>同じ電話番号で前から許可があるお店（移転や既存店で、新規ではありません）。</li>
+<li>すでに手元のリストにある番号（重複させない）。</li>
+</ul>
+
+<h2>プログラミングができなくても、自動で作れますか？</h2>
+<p class="answer">Carol Works の新規開業リスト作成スキル（Claude Code 用。公的オープンデータから、開業1年以内のお店だけを抜き出す。無料お試し版あり）を使うと、頼むだけで作れます。</p>
+<p>Claude Code に「福岡県の新規開業の飲食店リストを作って」と頼むと、上の「外したほうがいいお店」を外し、行ごとに A／B の印を付けた Excel のリスト（まとめ、市区町村ごとのシート、外したお店と理由）ができます。申請者の氏名や住所はリストに載せません。自動取得が禁止されているサイトからは集めません。</p>
+<div class="cta">
+<a class="primary" href="https://carol-works.booth.pm/items/9154370">無料お試し版（1回50件まで・BOOTH）</a>
+<a href="https://carol-works.booth.pm/items/9154393">製品版（BOOTH）</a>
+</div>
+<p class="sub">製品版は12月15日まで発売記念価格6,980円、12月16日から9,800円です。note でも購入できます（<a href="https://note.com/carol_works/n/n6299d031c1e1">note 有料記事</a>）。Claude Code を使ったことがない方には、<a href="https://coconala.com/services/4524688">ココナラで導入サポート</a>も受け付けています。動かすには、Claude の有料プランと Node.js 22 以降（Windows／Mac）が必要です。</p>
+
+<h2>もっと詳しく読む</h2>
+<ul>
+<li><a href="https://note.com/carol_works/n/n9477469406af">Web制作・MEOの新規営業は「開業したてのお店」から。公的データで見込み客リストを作る方法（note）</a>。</li>
+<li><a href="https://note.com/carol_works/n/n27fc3e4542d8">営業リストは「新しさ」がすべて。公的オープンデータで、開業1年以内のお店だけを抜き出す方法（note）</a>。</li>
+<li><a href="https://zenn.dev/carol_works/articles/fcc381d067361b">Claude Code で「開業したてのお店」の営業リストを公的データから作る（Zenn）</a>。</li>
+<li><a href="https://zenn.dev/carol_works/articles/436f41379b0633">Web制作・MEOの営業先を毎月見つける：公的データ × Claude Code（Zenn）</a>。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>開業したばかりのお店は、どこで調べられますか？</dt>
+<dd>飲食店などは、厚生労働省の食品営業許可のオープンデータと、自治体の独自公開の許可一覧で調べられます。許可日が新しいお店が目安になります。</dd>
+<dt>最近できた会社（新設法人）のリストは無料で作れますか？</dt>
+<dd>作れます。国税庁の法人番号公表サイトのデータを使います。電話番号と業種は入っていないので、郵送DM向けです。</dd>
+<dt>新しいお店は月に何件くらい出ますか？</dt>
+<dd>大きな市でも、公的データで分かる飲食の新店は月100件前後です。</dd>
+<dt>自治体の「新規」一覧は、全部が新しいお店ですか？</dt>
+<dd>いいえ。許可を取り直しただけの既存店が混ざります（神戸市の例では約4割）。</dd>
+<dt>作ったリストを人に売ってもいいですか？</dt>
+<dd>自社の営業に使うのが基本です。第三者に販売・提供する場合は、個人情報保護法の手続き（オプトアウト届出など）が必要になることがあります。</dd>
+<dt>許可日と開店日は同じですか？</dt>
+<dd>同じではありません。許可日は開店日と前後し、閉店したお店やまだ開店していないお店が混ざることがあります。</dd>
+<dt>プログラミングができなくても作れますか？</dt>
+<dd>Carol Works の新規開業リスト作成スキルを使うと、Claude Code に頼むだけで作れます。無料お試し版（1回50件まで）から試せます。</dd>
+</dl>
+
+<h2>このページについて</h2>
+<p>Carol Works が、公的オープンデータで営業リストを作った経験をもとにまとめています。件数は2026年11月時点の集計です。自治体の公開状況は変わることがあります。文章の下書きに生成 AI（Claude）を使い、作者が内容を確認しています。法律の判断が必要な場合は、専門家にご相談ください。</p>
+
+<footer><a href="https://carol-works-music.github.io/">Carol Works</a> ／ <a href="https://carol-works.booth.pm/">BOOTH</a> ／ <a href="https://note.com/carol_works">note</a> ／ <a href="https://zenn.dev/carol_works">Zenn</a></footer>
+</main>
+</body>
+</html>
